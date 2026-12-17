@@ -220,7 +220,7 @@ function simulatePersona(spec: PersonaSpec, catalog: CatalogProblem[]): {
   return { submissions, solved, feedback };
 }
 
-describe('Phase R4 — @anodos/ml On-Device Recommendation Engine', () => {
+describe('@anodos/ml On-Device Recommendation Engine', () => {
   const catalog = buildRealisticCatalog(180);
 
   it('enforces multi-criteria cold-start safety (ML-0 on sparse or single-tag profiles) and supports configurable thresholds', () => {

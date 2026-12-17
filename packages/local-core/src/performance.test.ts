@@ -25,7 +25,7 @@ function makeProfile(handle: string): CfUserProfile {
   };
 }
 
-describe('Phase P2 — SQLite v2 Indexes, Materialized Analytics Cache, Batched Upserts & Drilldowns', () => {
+describe('SQLite v2 Indexes, Materialized Analytics Cache, Batched Upserts & Drilldowns', () => {
   it('applies v2 migration idempotently, caches materialized analytics, and invalidates immediately on mutation', async () => {
     const { sql, close } = createTestSqliteExecutor();
     try {

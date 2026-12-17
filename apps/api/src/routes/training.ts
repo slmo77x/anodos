@@ -45,10 +45,7 @@ import { getUserPreferences } from '../services/auth.js';
 export function createTrainingRoutes(getCfClient?: (env: Env) => CodeforcesClient) {
   const router = new Hono<AuthMiddlewareEnv>();
 
-  // Phase R5 (Non-Destructive Thin Backend Policy):
-  // Personal goals, weekly plans, bookmarks, and practice sessions now run 100% locally in SQLite
-  // in ANODOS v2.0. These legacy cloud endpoints remain temporarily active for backwards
-  // compatibility and data migration, with no D1 tables or rows deleted.
+  // Keep cloud endpoints for clients migrating training records to local SQLite.
   router.use('*', async (c, next) => {
     await next();
     c.header('Deprecation', 'true');

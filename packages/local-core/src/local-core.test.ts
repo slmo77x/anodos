@@ -60,7 +60,7 @@ export function createTestSqliteExecutor(): { sql: SqlExecutor; close: () => voi
   return { sql, close: () => db.close() };
 }
 
-describe('Phase R1 — @anodos/local-core SQLite Repository, Analytics, Training & Verified Backups', () => {
+describe('@anodos/local-core SQLite Repository, Analytics, Training & Verified Backups', () => {
   it('resolves Arabic text for stored achievement notifications and tolerates old malformed metadata', async () => {
     const { sql, close } = createTestSqliteExecutor();
     try {

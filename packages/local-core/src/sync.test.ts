@@ -23,7 +23,7 @@ function makeSubmission(id: number, key: string, verdict: string | undefined, ts
   };
 }
 
-describe('Phase R2 — Resumable Direct CF Sync, Pending Verdicts, Rate Gate & 3-Tier Fallback', () => {
+describe('Resumable Direct CF Sync, Pending Verdicts, Rate Gate & 3-Tier Fallback', () => {
   it('enforces persistent SQLite rate gate, resumes interrupted backfill cleanly without duplicates, and re-checks TESTING verdicts', async () => {
     const { sql, close } = createTestSqliteExecutor();
     try {
