@@ -1,0 +1,6 @@
+<resources>
+    <color name="anodos_contest_background">#150D13</color>
+    <string name="anodos_widget_compact">Daily streak</string>
+    <string name="anodos_widget_weekly">Weekly progress</string>
+    <string name="anodos_widget_calendar">Activity and rating</string>
+</resources>

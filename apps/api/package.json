@@ -1,0 +1,30 @@
+{
+  "name": "@anodos/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "dev:staging": "wrangler dev --env staging --local --port 8788 --persist-to .wrangler/staging-state",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply anodos-db --local",
+    "db:migrate:staging:local": "wrangler d1 migrations apply anodos-db-staging --env staging --local --persist-to .wrangler/staging-state",
+    "db:migrate:staging": "wrangler d1 migrations apply anodos-db-staging --env staging --remote",
+    "db:migrate:production": "wrangler d1 migrations apply anodos-db-prod --env production --remote",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production"
+  },
+  "dependencies": {
+    "@anodos/analytics": "workspace:*",
+    "@anodos/arena": "workspace:*",
+    "@anodos/codeforces": "workspace:*",
+    "@anodos/shared": "workspace:*",
+    "@anodos/training": "workspace:*",
+    "@anodos/validation": "workspace:*",
+    "hono": "^4.7.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250520.0",
+    "wrangler": "^4.16.0"
+  }
+}

@@ -1,0 +1,33 @@
+def stagingRoot = new File(System.getProperty('anodos.cxx.stagingDir'))
+
+gradle.beforeProject { project ->
+    def shortenCmakeStaging = {
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            def cmake = android.externalNativeBuild.cmake
+            def ninja = new File(System.getProperty('anodos.ninja'))
+            android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_MAKE_PROGRAM=${ninja.absolutePath}".toString())
+            if (cmake.path != null) {
+                cmake.buildStagingDirectory = new File(stagingRoot, project.name)
+                android.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=225')
+                project.logger.lifecycle("CMake staging for ${project.path}: ${cmake.buildStagingDirectory}")
+            }
+        }
+    }
+    project.pluginManager.withPlugin('com.android.application') {
+        shortenCmakeStaging()
+        project.tasks.matching { it.name == 'generateAutolinkingNewArchitectureFiles' }.configureEach {
+            def manifest = project.layout.buildDirectory.file('generated/autolinking/src/main/jni/Android-autolinking.cmake')
+            def helper = new File(project.rootDir, '../../../scripts/shorten-android-codegen-paths.ps1')
+            def junctionRoot = new File(stagingRoot.parentFile, 'jni')
+            inputs.file(helper)
+            doLast {
+                def process = new ProcessBuilder(
+                    'pwsh.exe', '-NoLogo', '-NoProfile', '-NonInteractive', '-File', helper.absolutePath,
+                    '-Manifest', manifest.get().asFile.absolutePath, '-JunctionRoot', junctionRoot.absolutePath
+                ).inheritIO().start()
+                if (process.waitFor() != 0) throw new GradleException('Unable to shorten generated Android JNI paths')
+            }
+        }
+    }
+    project.pluginManager.withPlugin('com.android.library') { shortenCmakeStaging() }
+}

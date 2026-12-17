@@ -1,0 +1,5 @@
+<resources>
+    <string name="anodos_widget_compact">سلسلة التدريب</string>
+    <string name="anodos_widget_weekly">حصيلة الأسبوع</string>
+    <string name="anodos_widget_calendar">النشاط والتقييم</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 32.2.1" type="baseline">
+    <!-- MainActivity extends ReactActivity. The installed Release launcher also exercises the Android inheritance chain. -->
+    <issue id="Instantiatable" message="MainActivity must extend android.app.Activity">
+        <location file="src/main/AndroidManifest.xml" />
+    </issue>
+</issues>

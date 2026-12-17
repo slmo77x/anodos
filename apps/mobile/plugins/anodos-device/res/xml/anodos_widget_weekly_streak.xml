@@ -1,0 +1,5 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="235dp" android:minHeight="100dp" android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="3600000" android:initialLayout="@layout/anodos_widget"
+    android:previewImage="@drawable/anodos_focus_mark" android:description="@string/anodos_widget_weekly"
+    android:widgetCategory="home_screen"/>

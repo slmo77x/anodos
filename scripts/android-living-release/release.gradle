@@ -1,0 +1,50 @@
+def distribution = new File(System.getProperty('anodos.distributionOverlayDir')).canonicalFile
+
+gradle.beforeProject { project ->
+    if (project.path != ':app') return
+    if (distribution != null) {
+        project.configurations.configureEach {
+            if (name == 'releaseRuntimeClasspath') {
+                exclude group: 'com.android.installreferrer', module: 'installreferrer'
+                exclude group: 'com.google.firebase', module: 'firebase-measurement-connector'
+                exclude group: 'com.google.firebase', module: 'firebase-datatransport'
+                exclude group: 'com.google.android.datatransport', module: 'transport-backend-cct'
+                exclude group: 'com.google.android.datatransport', module: 'transport-runtime'
+            }
+        }
+    }
+    project.tasks.configureEach { task ->
+        if (task.name != 'createBundleReleaseJsAndAssets') return
+        task.inputs.property('anodosReleaseTarget', 'living')
+        task.inputs.property('anodosCodeforcesEndpoint', System.getenv('EXPO_PUBLIC_CF_API_BASE_URL') ?: '')
+        task.inputs.property('anodosSocialEndpoint', System.getenv('EXPO_PUBLIC_API_URL') ?: '')
+    }
+    project.pluginManager.withPlugin('com.android.application') {
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            if (android.defaultConfig.applicationId != 'com.anodos.app') {
+                throw new GradleException('Expected a generated project for the original ANODOS namespace.')
+            }
+            def release = android.buildTypes.getByName('release')
+            if (distribution != null) {
+                if (!new File(distribution, 'AndroidManifest.xml').isFile()) {
+                    throw new GradleException('ANODOS distribution manifest is missing.')
+                }
+                release.applicationIdSuffix = '.living'
+                release.signingConfig = null
+                release.proguardFile(new File(distribution, 'local-notifications.pro'))
+                def tag = new groovy.json.JsonSlurper().parse(new File(distribution, '../../apps/mobile/release.json'))
+                def buildNumber = tag.globalCode
+                android.defaultConfig.versionCode = buildNumber
+                android.defaultConfig.versionName = tag.version
+                project.tasks.matching { it.name in ['createBundleReleaseJsAndAssets','createExpoConfig'] }.configureEach {
+                    inputs.property('coachBuild',buildNumber)
+                }
+                // Let Android extract the selected ABI for SoLoader, including on native-bridge devices.
+                android.packaging.jniLibs.useLegacyPackaging = true
+                android.lint.baseline = new File(distribution, 'lint-baseline.xml')
+                android.sourceSets.getByName('release').manifest.srcFile(new File(distribution, 'AndroidManifest.xml'))
+                return
+            }
+        }
+    }
+}

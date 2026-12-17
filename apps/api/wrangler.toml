@@ -1,0 +1,105 @@
+name = "anodos-api"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+[observability.logs]
+invocation_logs = false
+[observability.traces]
+enabled = false
+
+[[rules]]
+type = "Data"
+globs = ["**/living-spectrum/focus.png", "**/release-media/*.webp"]
+fallthrough = true
+
+[vars]
+APP_ENV = "development"
+API_PUBLIC_URL = "http://localhost:8787"
+MOBILE_APP_SCHEME = "anodos"
+CORS_ALLOWED_ORIGINS = "http://localhost:8081,http://localhost:19006,http://localhost:5173,http://127.0.0.1:8081,http://127.0.0.1:5173"
+CF_OIDC_ISSUER = "https://codeforces.com"
+CF_API_BASE_URL = "https://codeforces.com/api"
+CF_RATE_LIMIT_MIN_INTERVAL_MS = "2100"
+SESSION_TTL_DAYS = "30"
+ENABLE_DEV_AUTH_BYPASS = "false"
+
+# Local D1 database (replace database_id with real Cloudflare D1 UUID before remote deploy)
+[[d1_databases]]
+binding = "DB"
+database_name = "anodos-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Scheduled background sync & challenge verification cron triggers
+[triggers]
+crons = [
+  "*/5 * * * *",
+  "0 */6 * * *"
+]
+
+[env.staging]
+name = "anodos-api-staging"
+[env.staging.vars]
+APP_ENV = "staging"
+API_PUBLIC_URL = "https://api-staging.anodos.example"
+MOBILE_APP_SCHEME = "anodos"
+CORS_ALLOWED_ORIGINS = "https://admin-staging.anodos.example"
+CF_OIDC_ISSUER = "https://codeforces.com"
+CF_API_BASE_URL = "https://codeforces.com/api"
+CF_RATE_LIMIT_MIN_INTERVAL_MS = "2100"
+SESSION_TTL_DAYS = "30"
+ENABLE_DEV_AUTH_BYPASS = "false"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "anodos-db-staging"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[env.staging.ratelimits]]
+name = "FOUNDER_RATE_LIMIT"
+namespace_id = "1"
+simple = { limit = 30, period = 60 }
+
+[env.staging.triggers]
+crons = [
+  "*/5 * * * *",
+  "0 */6 * * *"
+]
+
+[env.production]
+name = "anodos-api-prod"
+workers_dev = true
+preview_urls = false
+
+[env.production.observability]
+enabled = false
+
+[env.production.vars]
+APP_ENV = "production"
+API_PUBLIC_URL = "https://api-prod.anodos.example"
+MOBILE_APP_SCHEME = "anodos"
+CORS_ALLOWED_ORIGINS = "https://admin.anodos.example"
+CF_OIDC_ISSUER = "https://codeforces.com"
+CF_API_BASE_URL = "https://codeforces.com/api"
+CF_RATE_LIMIT_MIN_INTERVAL_MS = "2200"
+SESSION_TTL_DAYS = "30"
+ENABLE_DEV_AUTH_BYPASS = "false"
+RELEASE_SITE_ONLY = "true"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "anodos-db-prod"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[env.production.ratelimits]]
+name = "FOUNDER_RATE_LIMIT"
+namespace_id = "1"
+simple = { limit = 30, period = 60 }
+
+[env.production.triggers]
+crons = []

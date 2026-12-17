@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 1024 1024">
+  <g transform="translate(64, 64) scale(0.875)">
+
+    <!-- Unvisited 3x3 coordinate lattice nodes -->
+    <circle cx="232" cy="232" r="56" fill="#FFFFFF" opacity="0.46"/>
+    <circle cx="232" cy="512" r="56" fill="#FFFFFF" opacity="0.46"/>
+    <circle cx="512" cy="232" r="56" fill="#FFFFFF" opacity="0.46"/>
+    <circle cx="792" cy="792" r="56" fill="#FFFFFF" opacity="0.46"/>
+
+    <!-- Foundation stepped traversal leg: (232,792) -> (512,792) -> (512,512) -->
+    <path d="M 232 792 L 512 792 L 512 512"
+          fill="none" stroke="#FFFFFF" stroke-width="124"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Ascending breakthrough leg: (512,512) -> (792,512) -> (792,232) -->
+    <path d="M 512 512 L 792 512 L 792 232"
+          fill="none" stroke="#FFFFFF" stroke-width="124"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+
+
+    <!-- Summit terminal beacon -->
+    <circle cx="792" cy="232" r="88" fill="#FFFFFF"/>
+
+  </g>
+</svg>
